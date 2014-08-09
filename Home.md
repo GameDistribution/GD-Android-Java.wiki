@@ -1,6 +1,9 @@
 Welcome to the GD-Android-Java wiki!
 
 ### Importing JAR 
+
+Copy gdapi.jar file into libs directory, that's all..
+
 ![](http://www.gamedistribution.com/images/api/android/1.JPG)
 
 ## Methods
