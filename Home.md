@@ -4,9 +4,9 @@ Welcome to the GD-Android-Java wiki!
 ![](http://www.gamedistribution.com/images/api/android/1.JPG)
 
 ## Methods
-        /**
-         * Initialize Game Distribution Java API
-         *
+  /**
+  * Initialize Game Distribution Java API
+  *
 	 * @param	gameId		Your game id 
 	 * @param	regId		Your game reg id 
 	 * @param	_mContext	Should be Activity to detect main activity
@@ -32,14 +32,14 @@ Welcome to the GD-Android-Java wiki!
 
 package com.example.gdsample;
 
-**import com.gd.analytics.GDlogger;**
+  **import com.gd.analytics.GDlogger;**
 
-import android.app.Activity;
-import android.os.Bundle;
-import android.view.Menu;
-import android.view.MenuItem;
-import android.view.View;
-import android.widget.Button;
+    import android.app.Activity;
+    import android.os.Bundle;
+    import android.view.Menu;
+    import android.view.MenuItem;
+    import android.view.View;
+    import android.widget.Button;
 
 public class MainActivity extends Activity {
 
