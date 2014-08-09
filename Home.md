@@ -30,9 +30,9 @@ Welcome to the GD-Android-Java wiki!
 
 ## Examples
 
-package com.example.gdsample;
+    package com.example.gdsample;
 
-  **import com.gd.analytics.GDlogger;**
+    **import com.gd.analytics.GDlogger;**
 
     import android.app.Activity;
     import android.os.Bundle;
@@ -41,7 +41,7 @@ package com.example.gdsample;
     import android.view.View;
     import android.widget.Button;
 
-public class MainActivity extends Activity {
+ public class MainActivity extends Activity {
 
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
