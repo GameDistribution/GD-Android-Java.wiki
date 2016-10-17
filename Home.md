@@ -1,93 +1,175 @@
-Welcome to the GD-Android-Java wiki!
+## Include GDApi using Android Studio
 
-### Importing JAR 
+There are two required files to use our GDApi:
+* gdapi.jar
+* google play services
 
-Copy gdapi.jar file into libs directory, that's all..
+### _Adding gdapi.jar and Google play services as dependency_
 
-![](http://www.gamedistribution.com/images/api/android/1.JPG)
+Firstly, as you can see at the picture below, after downloading _gdapi.jar_ file from our page, it is supposed to be placed into "libs" folder under your project. Copy _gdapi.jar_ file and paste it into "libs" folder.
 
-## Methods
-    /**
-    * Initialize Game Distribution Java API
-    *
-	 * @param	gameId		Your game id 
-	 * @param	regId		Your game reg id 
-	 * @param	_mContext	Should be Activity to detect main activity
-	 */		
-         GDlogger.init(String gameId, String regId, Activity _mContext);
+![](http://www.gamedistribution.com/images/gd-android/gdand1.png)
 
-	/**
-	 * GDlogger sends how many times 'Play' is called. If you invoke 'Play' many times, it increases 'Play' counter and sends this counter value. 
-	 */			
-	GDlogger.play();
+Secondly and finally, the library is supposed to be included and compiled at "build.gradle". There are two different ways to do it. The pictures below illustrate how to do it. 
 
-	/**
-	 * GDlogger sends how many times 'CustomLog' that is called related to given by _key name. If you invoke 'CustomLog' many times, it increases 'CustomLog' counter and sends this counter value. 
-	 */		
-	GDlogger.customlog(String _key);
+<img src="http://www.gamedistribution.com/images/gd-android/gdand2.png" width="700">
+<img src="http://www.gamedistribution.com/images/gd-android/gdand3.png" width="700">
 
-	/**
-	 * GDlogger enables messages between GDApi and Server 
-	 */			
-	GDlogger.debug(Boolean enable);
+## How to use it
 
-## Examples
+### _Initialize_
 
-    package com.example.gdsample;
+There are three parameters required to invoke init function: Game id, user id and activity context which is required to show the ad in.
 
-    import com.gd.analytics.GDlogger;
+```
+import android.app.Activity;
+import android.support.v7.app.AppCompatActivity;
+import android.os.Bundle;
+import com.gd.analytics.GDlogger;
 
-    import android.app.Activity;
-    import android.os.Bundle;
-    import android.view.Menu;
-    import android.view.MenuItem;
-    import android.view.View;
-    import android.widget.Button;
+public class MainActivity extends AppCompatActivity {
 
-    public class MainActivity extends Activity {
+    Activity mContext;
+    String gameId,userId;
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
 
-	@Override
-	protected void onCreate(Bundle savedInstanceState) {
-		super.onCreate(savedInstanceState);
-		setContentView(R.layout.activity_main);
-				
-		GDlogger.debug(true);		
-        GDlogger.init("xxx", "xxx", this);	            
-	
-		// Play Button
-		Button btnPlay = (Button) findViewById(R.id.btnPlay);
-		btnPlay.setOnClickListener(new View.OnClickListener() {
-			public void onClick(View v) {
-				GDlogger.play();
-			}
-		});
-		
-		// Custom Button
-		Button btnCustom = (Button) findViewById(R.id.btnCustom);
-		btnCustom.setOnClickListener(new View.OnClickListener() {
-			public void onClick(View v) {
-				GDlogger.customlog("Level1");
-			}
-		});
+        gameId = "xxxxxx";
+        userId = "xxxxxx";
+        mContext = this;  // context where the user wants to serve the ad in
+
+        GDlogger.debug(true);  // enables log messages related to api at logcat (android monitor)
+
+        GDlogger.init(gameId,userId,mContext); // enables
+
+
+        /*
+            If pre-roll ad is enable on your account, init shows an interstitial ad as well
+
+         */
         
-	}
-
-	@Override
-	public boolean onCreateOptionsMenu(Menu menu) {
-		// Inflate the menu; this adds items to the action bar if it is present.
-		getMenuInflater().inflate(R.menu.main, menu);
-		return true;
-	}
-
-	@Override
-	public boolean onOptionsItemSelected(MenuItem item) {
-		// Handle action bar item clicks here. The action bar will
-		// automatically handle clicks on the Home/Up button, so long
-		// as you specify a parent activity in AndroidManifest.xml.
-		int id = item.getItemId();
-		if (id == R.id.action_settings) {
-			return true;
-		}
-		return super.onOptionsItemSelected(item);
-	}
     }
+}
+
+```
+### _Request Ad_
+
+There are two types ads which the developer can request for: Interstitial and banner ads.
+
+**Interstitial ads** are full screen ads that cover the interface of their host application. They're typically displayed at natural transition points in the flow of an application, such as between activities or during the pause between levels in a game. 
+
+**Banner ads** are rectangular graphic display that stretches across bottom of a website.
+
+The picture below demonstrates how to request for banner and interstitial ads using GDApi. It uses **_ShowBanner()_** function to request and the function gets parameter as a json string.
+
+```
+import android.app.Activity;
+import android.support.v7.app.AppCompatActivity;
+import android.os.Bundle;
+import com.gd.analytics.GDlogger;
+
+public class MainActivity extends AppCompatActivity {
+
+    Activity mContext;
+    String gameId,userId;
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        gameId = "xxxxxx";
+        userId = "xxxxxx";
+        mContext = this;  // context where the user wants to serve the ad in
+
+        GDlogger.debug(true);  // enables log messages related to api at logcat (android monitor)
+
+        GDlogger.init(gameId,userId,mContext); // enables
+
+
+        /*
+            If pre-roll ad is enable on your account, init shows an interstitial ad as well
+
+         */
+
+        GDlogger.ShowBanner("{isInterstitial:false}"); // request for a banner ad
+
+        GDlogger.ShowBanner("{isInterstitial:true}"); // request for a interstitial ad
+        
+        /*
+            ShowBanner() can not be invoked for one ad type consecutively. Time limitation can be set on the user's account.
+            For instance; you can not invoke ShowBanner for banner again within time limit if it has been already used for a banner request. 
+            However, you can request for an interstitial.
+            If pre-roll is enabled, init function also requests for an interstitial.
+         */
+
+    }
+}
+```
+
+### _Events_
+
+<img src="http://www.gamedistribution.com/images/gd-android/gdand6.png" width="700">
+
+```
+import android.app.Activity;
+import android.support.v7.app.AppCompatActivity;
+import android.os.Bundle;
+import com.gd.analytics.GDEvent;
+import com.gd.analytics.GDadListener;
+import com.gd.analytics.GDlogger;
+
+public class MainActivity extends AppCompatActivity {
+
+    Activity mContext;
+    String gameId,userId;
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        gameId = "xxxxxx";
+        userId = "xxxxxx";
+        mContext = this;  // context where the user wants to serve the ad in
+
+        GDlogger.debug(true);  // enables log messages related to api at logcat (android monitor)
+
+        GDlogger.init(gameId,userId,mContext); // enables
+
+        GDlogger.setAdListener(new GDadListener() {
+            @Override
+            public void onBannerClosed() {
+                super.onBannerClosed();
+            }
+
+            @Override
+            public void onBannerStarted() {
+                super.onBannerStarted();
+            }
+
+            @Override
+            public void onBannerRecieved(GDEvent data) {
+                super.onBannerRecieved(data);
+            }
+        });
+
+        GDlogger.ShowBanner("{isInterstitial:false}"); // request for a banner ad
+
+    }
+}
+
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
