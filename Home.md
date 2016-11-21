@@ -92,10 +92,20 @@ public class MainActivity extends AppCompatActivity {
             If pre-roll ad is enable on your account, init shows an interstitial ad as well
 
          */
+        
+        Boolean isInterstitial = false;
+        GDlogger.ShowBanner(isInterstitial); // request for a standart banner ad, 320x50, at bottom center
 
-        GDlogger.ShowBanner("{isInterstitial:false}"); // request for a banner ad
+        // It is possible to specify size, alignment and position of the banner ad.
+        GDlogger.ShowBanner(GDAdSize.BANNER, GDAlignment.CENTER, GDAdPosition.BOTTOM);
 
-        GDlogger.ShowBanner("{isInterstitial:true}"); // request for a interstitial ad
+       /*
+          Alignment: LEFT, CENTER, RIGHT
+          Position: TOP, MIDDLE, BOTTOM
+       */
+
+        isInterstitial = true;
+        GDlogger.ShowBanner(isInterstitial); // request for a interstitial ad
         
         /*
             ShowBanner() can not be invoked for one ad type consecutively. Time limitation can be set on the user's account.
