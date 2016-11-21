@@ -164,7 +164,7 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        GDlogger.ShowBanner("{isInterstitial:false}"); // request for a banner ad
+        GDlogger.ShowBanner(false); // request for a standart banner ad 320x50 at bottom center
 
     }
 }
