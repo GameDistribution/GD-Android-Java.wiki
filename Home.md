@@ -71,7 +71,6 @@ import android.os.Bundle;
 import com.gd.analytics.GDlogger;
 
 public class MainActivity extends AppCompatActivity {
-
     Activity mContext;
     String gameId,userId;
     @Override
