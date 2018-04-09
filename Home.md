@@ -44,12 +44,6 @@ public class MainActivity extends AppCompatActivity {
 
         GDlogger.init(gameId,userId,mContext); // enables
 
-
-        /*
-            If pre-roll ad is enable on your account, init shows an interstitial ad as well
-
-         */
-        
     }
 }
 
