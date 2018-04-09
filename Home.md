@@ -119,7 +119,24 @@ public class MainActivity extends AppCompatActivity {
 
 ### _Events_
 
-<img src="http://www.gamedistribution.com/images/gd-android/gdand6.png" width="700">
+**onBannerReceived**: This event is fired when an ad is received. Also "adType" of data contains the type of ads loaded.
+
+**onBannerStarted**: This event is fired when an ad starts to show up.
+
+**onBannerClosed**: This event is fired when an ad is closed.
+
+**onBannerFailed**: This event is fired when an ad is failed to load. Also, "message" of data contains why.
+
+**onAPIReady**: This event means the api is ready to serve ads. You can invoke "showBanner".
+
+**onAPINotReady**: When something goes wrong with the api, this event is invoked. Api is supposed to be init again.
+
+**onPreloadFailed**: This event is fired when preloaded ad is failed to show. Also, "message" of data contains why.
+
+**onPreloadedAdCompleted**: This event is fired when preloaded ad is closed.
+
+**onAdPreloaded**: This event is fired when preload ad is received. 
+
 
 ```
 import android.app.Activity;
@@ -144,27 +161,17 @@ public class MainActivity extends AppCompatActivity {
 
         GDlogger.debug(true);  // enables log messages related to api at logcat (android monitor)
 
-        GDlogger.init(gameId,userId,mContext); // enables
-
         GDlogger.setAdListener(new GDadListener() {
             @Override
-            public void onBannerClosed() {
-                super.onBannerClosed();
-            }
+            public void onAPIReady() {
+                super.onAPIReady();
+                GDlogger.ShowBanner(false); // request for a standart banner ad 320x50 at bottom center
 
-            @Override
-            public void onBannerStarted() {
-                super.onBannerStarted();
             }
-
-            @Override
-            public void onBannerRecieved(GDEvent data) {
-                super.onBannerRecieved(data);
-            }
+            //....
         });
 
-        GDlogger.ShowBanner(false); // request for a standart banner ad 320x50 at bottom center
-
+        GDlogger.init(gameId,userId,mContext); // enables
     }
 }
 
