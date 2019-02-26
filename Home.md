@@ -1,5 +1,5 @@
 ![](https://i.imgur.com/1OdtM9P.png)
-# Include GDApi using Android Studio
+## Include GDApi using Android Studio
 
 There are two required files to make use of our GDApi for Android:
 * Gdapi.jar
