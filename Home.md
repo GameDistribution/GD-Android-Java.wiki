@@ -3,7 +3,7 @@
 
 There are two required files to make use of our GDApi for Android:
 * Gdapi.jar
-* Google Play Services (see [here](https://developers.google.com/android/guides/setup))
+* Google Play Services (see <a href="https://developers.google.com/android/guides/setup" target="_blank">here</a>)
 
 ## _Adding gdapi.jar and Google play services as dependency_
 
