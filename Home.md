@@ -1,4 +1,4 @@
-![](https://i.imgur.com/1OdtM9P.png)
+![](https://static.gamedistribution.com/wiki/1OdtM9P.png)
 ## Include GDApi using Android Studio
 
 There are two required files to make use of our GDApi for Android:
@@ -9,12 +9,12 @@ There are two required files to make use of our GDApi for Android:
 
 Firstly, as you can see at the picture below, after downloading _gdapi.jar_ file from our page, it is supposed to be placed into "libs" folder under your project. Copy _gdapi.jar_ file and paste it into "libs" folder.
 
-![](https://i.imgur.com/69BhbSf.png)
+![](https://static.gamedistribution.com/wiki/69BhbSf.png)
 
-![](http://www.gamedistribution.com/images/gd-android/gdand1.png)
+
 Secondly and finally, the library is supposed to be included and compiled at "build.gradle". 
 
-![](https://i.imgur.com/tVBH7Ya.png)
+![](https://static.gamedistribution.com/wiki/tVBH7Ya.png)
 
 ## How to use it
 
